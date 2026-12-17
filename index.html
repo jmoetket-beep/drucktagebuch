@@ -6,7 +6,8 @@
 <title>Drucktagebuch</title>
 <meta name="description" content="Filament- und Drucktagebuch: Kosten pro Druck, Druckzeiten, bewährte Einstellungen und Filamentbestand.">
 <meta name="theme-color" content="#0f1214">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=(JSON.parse(localStorage.getItem('drucktagebuch.v1'))||{}).set;t=t&&t.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -18,13 +19,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;
+:root{color-scheme:light dark;--ring:light-dark(rgba(0,0,0,.18),rgba(255,255,255,.35));
 --bg:light-dark(#f2f4f5,#0f1214);--card:light-dark(#fff,#1a1f22);--ink:light-dark(#15181b,#eef1f2);
 --mute:light-dark(#6b747b,#97a1a8);--line:light-dark(#e4e8ea,#2a3135);--soft:light-dark(#eef1f2,#232a2e);
 --acc:#14a85a;--acc-soft:light-dark(#e3f6ea,#123524);--acc-ink:light-dark(#0b7a40,#5fd896);
 --red:light-dark(#d4362c,#ff6b61);--red-soft:light-dark(#fde8e6,#3a1a18);
 --yel:light-dark(#a86a00,#f3b648);--yel-soft:light-dark(#fff3dc,#3a2c10);
 --blue:light-dark(#2f6fd6,#7aa8ff);--violet:light-dark(#7b4fd0,#b393ff)}
+.seg.th{margin-top:4px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -53,8 +56,8 @@ h2{font-size:17px;margin:22px 4px 10px;font-weight:600}
 .bars b{display:block;width:100%;max-width:34px;background:var(--acc);border-radius:7px 7px 3px 3px;min-height:3px}
 .bars em{font-style:normal;font-size:11px;color:var(--ink);white-space:nowrap}
 .row{display:flex;align-items:center;gap:12px}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
-.spool{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--ring)}
+.spool{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--ring)}
 .spool::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--card)}
 .meter{height:8px;background:var(--soft);border-radius:5px;overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;background:var(--acc);border-radius:5px}
@@ -146,6 +149,15 @@ legend{font-size:13px;color:var(--mute);margin:0 0 6px 4px;padding:0}
     <button class="btn w" id="btn-addfil">+ Filament hinzufügen</button>
   </div>
   <div id="v-set" class="hidden">
+    <h2>Darstellung</h2>
+    <div class="card">
+      <div class="seg th" role="radiogroup" aria-label="Design">
+        <input type="radio" name="theme" id="t-system" value="system"><label for="t-system">System</label>
+        <input type="radio" name="theme" id="t-light" value="light"><label for="t-light">Hell</label>
+        <input type="radio" name="theme" id="t-dark" value="dark"><label for="t-dark">Dunkel</label>
+      </div>
+      <p class="small muted" style="margin:8px 4px 0">„System“ folgt der Einstellung deines Handys.</p>
+    </div>
     <h2>Kosten-Standardwerte</h2>
     <div class="card">
       <p class="small muted" style="margin:0 0 6px">Durchschnittswerte, mit denen jeder Druck gerechnet wird. Ändere sie nur, wenn du deine eigenen Werte kennst.</p>
@@ -174,7 +186,7 @@ legend{font-size:13px;color:var(--mute);margin:0 0 6px 4px;padding:0}
   <button data-v="prints"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6H6z"/><path d="M4 9h16v8H4z"/><path d="M8 17v4h8v-4"/></svg>Drucke</button>
   <button class="add" id="btn-add" aria-label="Druck erfassen"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-v="fils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Filamente</button>
-  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Kosten</button>
+  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</button>
 </nav>
 
 <!-- print form -->
@@ -261,7 +273,7 @@ legend{font-size:13px;color:var(--mute);margin:0 0 6px 4px;padding:0}
 
 <script>
 {
-const DEF={kwh:0.35,watt:120,wear:0.10};
+const DEF={kwh:0.35,watt:120,wear:0.10,theme:'system'};
 const KEY='drucktagebuch.v1';
 const RES={ok:['Erfolgreich','b-ok'],part:['Teilweise','b-part'],fail:['Fehldruck','b-fail']};
 const $=id=>document.getElementById(id);
@@ -298,7 +310,7 @@ function toast(t,undo){$('toast-t').textContent=t;const b=$('toast-b');b.classLi
 function hideToast(){$('toast').classList.remove('show')}
 
 /* views */
-const TITLES={home:'Übersicht',prints:'Drucke',fils:'Filamente',set:'Kosten & Daten'};
+const TITLES={home:'Übersicht',prints:'Drucke',fils:'Filamente',set:'Einstellungen'};
 let view='home';
 function show(v){view=v;for(const k in TITLES)$('v-'+k).classList.toggle('hidden',k!==v);$('title').textContent=TITLES[v];
   document.querySelectorAll('nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -371,10 +383,14 @@ function renderFils(){
 }
 $('btn-addfil').onclick=()=>openFil();
 
-function renderSet(){for(const k of['kwh','watt','wear'])if(document.activeElement!==$('s-'+k))$('s-'+k).value=S.set[k];
+function applyTheme(){const t=S.set.theme,r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;
+  const dark=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelector('meta[name=theme-color]').content=dark?'#0f1214':'#f2f4f5'}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+document.querySelectorAll('input[name=theme]').forEach(i=>i.onchange=()=>{S.set.theme=i.value;save();applyTheme()});
+function renderSet(){const ti=$('t-'+(S.set.theme||'system'));if(ti)ti.checked=true;for(const k of['kwh','watt','wear'])if(document.activeElement!==$('s-'+k))$('s-'+k).value=S.set[k];
   $('s-kwh').placeholder=DEF.kwh;$('s-watt').placeholder=DEF.watt;$('s-wear').placeholder=DEF.wear}
 for(const k of['kwh','watt','wear'])$('s-'+k).addEventListener('change',e=>{const v=e.target.value===''?DEF[k]:f(e.target.value);S.set[k]=v;save();renderSet();toast('Gespeichert')});
-$('btn-reset').onclick=()=>{const old={...S.set};S.set={...DEF};save();renderSet();toast('Auf Durchschnittswerte gesetzt',()=>{S.set=old;save();renderSet()})};
+$('btn-reset').onclick=()=>{const old={...S.set};S.set={...DEF,theme:old.theme};save();renderSet();toast('Auf Durchschnittswerte gesetzt',()=>{S.set=old;save();renderSet()})};
 
 function render(){if(view==='home')renderHome();if(view==='prints')renderPrints();if(view==='fils')renderFils();if(view==='set')renderSet()}
 
@@ -492,7 +508,7 @@ $('btn-sample').onclick=addSample;
 
 /* keep open form across reloads (claude.hot no-op elsewhere) */
 function snap(){}
-render();
+applyTheme();render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
