@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drucktagebuch</title>
 <meta name="description" content="Filament- und Drucktagebuch: Kosten pro Druck, Druckzeiten, bewährte Einstellungen und Filamentbestand.">
-<meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f1214">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Drucktagebuch">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#f2f4f5,#0f1214);--card:light-dark(#fff,#1a1f22);--ink:light-dark(#15181b,#eef1f2);
 --mute:light-dark(#6b747b,#97a1a8);--line:light-dark(#e4e8ea,#2a3135);--soft:light-dark(#eef1f2,#232a2e);
 --acc:#14a85a;--acc-soft:light-dark(#e3f6ea,#123524);--acc-ink:light-dark(#0b7a40,#5fd896);
@@ -53,12 +53,11 @@ h2{font-size:17px;margin:22px 4px 10px;font-weight:600}
 .bars b{display:block;width:100%;max-width:34px;background:var(--acc);border-radius:7px 7px 3px 3px;min-height:3px}
 .bars em{font-style:normal;font-size:11px;color:var(--ink);white-space:nowrap}
 .row{display:flex;align-items:center;gap:12px}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-.spool{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.spool{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
 .spool::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--card)}
 .meter{height:8px;background:var(--soft);border-radius:5px;overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;background:var(--acc);border-radius:5px}
-.meter.low i{background:var(--red)}
 .list .item{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--card);border-radius:16px;margin-bottom:8px;width:100%;border:0;text-align:left}
 .item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .s{font-size:13px;color:var(--mute)}
@@ -152,9 +151,7 @@ legend{font-size:13px;color:var(--mute);margin:0 0 6px 4px;padding:0}
       <p class="small muted" style="margin:0 0 6px">Durchschnittswerte, mit denen jeder Druck gerechnet wird. Ändere sie nur, wenn du deine eigenen Werte kennst.</p>
       <div class="setrow"><div class="lab"><label for="s-kwh">Strompreis</label><small>€ pro kWh · Richtwert Haushaltsstrom</small></div><input class="inp" id="s-kwh" type="number" inputmode="decimal" step="0.01" min="0"></div>
       <div class="setrow"><div class="lab"><label for="s-watt">Leistung Drucker</label><small>Watt im Schnitt während des Drucks</small></div><input class="inp" id="s-watt" type="number" inputmode="numeric" step="5" min="0"></div>
-      <div class="setrow"><div class="lab"><label for="s-wear">Verschleiß</label><small>€ pro Druckstunde · Düse, Druckplatte, Riemen, Lüfter, Abnutzung des Druckers</small></div><input class="inp" id="s-wear" type="number" inputmode="decimal" step="0.01" min="0"></div>
-      <div class="setrow"><div class="lab"><label for="s-low">Warnung bei Restmenge</label><small>Gramm, ab denen eine Rolle als fast leer gilt</small></div><input class="inp" id="s-low" type="number" inputmode="numeric" step="10" min="0"></div>
-      <button class="btn w" id="btn-reset" style="margin-top:12px">Auf Durchschnittswerte zurücksetzen</button>
+      <div class="setrow"><div class="lab"><label for="s-wear">Verschleiß</label><small>€ pro Druckstunde · Düse, Druckplatte, Riemen, Lüfter, Abnutzung des Druckers</small></div><input class="inp" id="s-wear" type="number" inputmode="decimal" step="0.01" min="0"></div>      <button class="btn w" id="btn-reset" style="margin-top:12px">Auf Durchschnittswerte zurücksetzen</button>
     </div>
     <h2>Sicherung</h2>
     <div class="card">
@@ -238,15 +235,14 @@ legend{font-size:13px;color:var(--mute);margin:0 0 6px 4px;padding:0}
       <label class="f"><span>Material</span><select class="inp" id="f-mat"><option>PLA</option><option>PLA+</option><option>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option><option>PA / Nylon</option><option>PC</option><option>Andere</option></select></label>
       <label class="f"><span>Hersteller</span><input class="inp" id="f-brand" placeholder="optional" autocomplete="off"></label>
       <label class="f"><span>Preis der Rolle (€)</span><input class="inp" id="f-price" type="number" inputmode="decimal" step="0.01" min="0" placeholder="19.99"></label>
-      <label class="f"><span>Filament auf der Rolle (g)</span><input class="inp" id="f-weight" type="number" inputmode="numeric" step="50" min="0" placeholder="1000"></label>
+      <label class="f"><span>Gewicht der Rolle (g)</span><input class="inp" id="f-weight" type="number" inputmode="numeric" step="50" min="0" placeholder="1000"></label>
       <label class="f"><span>Düse (°C)</span><input class="inp" id="f-tn" type="number" inputmode="numeric" step="5" placeholder="220"></label>
       <label class="f"><span>Bett (°C)</span><input class="inp" id="f-tb" type="number" inputmode="numeric" step="5" placeholder="60"></label>
     </div>
-    <label class="f"><span>Schon verbraucht, bevor du sie hier erfasst hast (g)</span><input class="inp" id="f-used0" type="number" inputmode="numeric" step="10" min="0" placeholder="0"></label>
     <label class="f"><span>Notizen</span><textarea class="inp" id="f-notes" placeholder="z. B. trocknen vor dem Druck"></textarea></label>
     <p class="small muted" id="ff-ppk" style="margin:0 0 12px"></p>
     <button class="btn p w" type="submit">Speichern</button>
-    <div class="actions hidden" id="ff-more"><button type="button" class="btn" id="ff-empty">Rolle ist leer</button><button type="button" class="btn d" id="ff-del">Löschen</button></div>
+    <div class="actions hidden" id="ff-more"><button type="button" class="btn" id="ff-empty">Rolle aufgebraucht</button><button type="button" class="btn d" id="ff-del">Löschen</button></div>
   </form>
 </div>
 
@@ -265,7 +261,7 @@ legend{font-size:13px;color:var(--mute);margin:0 0 6px 4px;padding:0}
 
 <script>
 {
-const DEF={kwh:0.35,watt:120,wear:0.10,low:200};
+const DEF={kwh:0.35,watt:120,wear:0.10};
 const KEY='drucktagebuch.v1';
 const RES={ok:['Erfolgreich','b-ok'],part:['Teilweise','b-part'],fail:['Fehldruck','b-fail']};
 const $=id=>document.getElementById(id);
@@ -295,8 +291,6 @@ function cost(p){
   const wear=h*f(S.set.wear);
   return{mat,el,wear,tot:mat+el+wear,g:(p.uses||[]).reduce((a,u)=>a+f(u.g),0),h};
 }
-const usedOf=id=>S.prints.reduce((a,p)=>a+(p.uses||[]).filter(u=>u.fid===id).reduce((b,u)=>b+f(u.g),0),0);
-const restOf=x=>f(x.weight)-f(x.used0)-usedOf(x.id);
 
 /* toast */
 let tt;
@@ -329,8 +323,9 @@ function renderHome(){
     const d=pdate(p.date);const mo=months.find(x=>x.y===d.getFullYear()&&x.m===d.getMonth());if(mo)mo.t+=c.tot}
   const tot=mat+elc+wear,n=S.prints.length,mx=Math.max(...months.map(x=>x.t),0.01);
   const pc=v=>tot?(v/tot*100):0;
-  const stock=S.fils.filter(x=>!x.empty).map(x=>({x,r:restOf(x)})).sort((a,b)=>a.r/(f(a.x.weight)||1)-b.r/(f(b.x.weight)||1));
-  const stockVal=stock.reduce((a,s)=>a+Math.max(s.r,0)*ppkOf(s.x)/1000,0);
+  const byFil={};
+  for(const p of S.prints)for(const u of p.uses||[]){const k=u.fid||u.name;const e=byFil[k]||(byFil[k]={name:fil(u.fid)?.name||u.name||'Filament',color:fil(u.fid)?.color||u.color,g:0,c:0});e.g+=f(u.g);e.c+=f(u.g)*f(u.ppk)/1000}
+  const usage=Object.values(byFil).sort((a,b)=>b.c-a.c);const umx=Math.max(...usage.map(x=>x.c),0.01);
   el.innerHTML=`
   <div class="hero"><div class="lbl">Gesamtkosten aller Drucke</div><div class="big">${eur.format(tot)}</div>
     <div class="split"><i style="width:${pc(mat)}%;background:#fff"></i><i style="width:${pc(elc)}%;background:#bff0d3"></i><i style="width:${pc(wear)}%;background:#7fd8a6"></i></div>
@@ -345,10 +340,9 @@ function renderHome(){
   </div>
   <div class="card"><div class="row"><b style="flex:1">Kosten pro Monat</b><span class="small muted">letzte 6 Monate</span></div>
     <div class="bars">${months.map(m=>`<div><em>${m.t?eur.format(m.t).replace(/,\d\d/,''):''}</em><b style="height:${m.t/mx*100}%"></b>${esc(m.l)}</div>`).join('')}</div></div>
-  <h2>Filamentbestand <span class="muted small" style="font-weight:400">· Wert ${eur.format(stockVal)}</span></h2>
-  ${stock.length?stock.map(({x,r})=>{const pct=Math.max(0,Math.min(100,r/(f(x.weight)||1)*100));const low=r<f(S.set.low);
-    return `<div class="card" style="padding:12px 16px"><div class="row"><span class="dot" style="${spoolBg(x.color)}"></span><b style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name)}</b><span class="small ${low?'':'muted'}" style="${low?'color:var(--red);font-weight:600':''}">${num(Math.max(r,0))} g${low?' · fast leer':''}</span></div><div class="meter ${low?'low':''}"><i style="width:${pct}%"></i></div></div>`}).join('')
-  :`<div class="card muted small">Noch kein Filament angelegt.</div>`}`;
+  <h2>Filamentkosten nach Sorte</h2>
+  ${usage.length?usage.map(x=>`<div class="card" style="padding:12px 16px"><div class="row"><span class="dot" style="${spoolBg(x.color)}"></span><b style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name)}</b><span class="small muted">${num(x.g)} g</span><b>${eur.format(x.c)}</b></div><div class="meter"><i style="width:${x.c/umx*100}%"></i></div></div>`).join('')
+  :`<div class="card muted small">Sobald du Drucke erfasst, siehst du hier, welches Filament wie viel gekostet hat.</div>`}`;
 }
 
 let filt='all';
@@ -369,19 +363,17 @@ $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{filt=b.dataset.f
 
 function renderFils(){
   const fs=[...S.fils].sort((a,b)=>(a.empty?1:0)-(b.empty?1:0)||a.name.localeCompare(b.name));
-  $('flist').innerHTML=fs.length?fs.map(x=>{const r=restOf(x);const pct=Math.max(0,Math.min(100,r/(f(x.weight)||1)*100));const low=!x.empty&&r<f(S.set.low);
-    return `<button class="item" data-id="${esc(x.id)}" style="${x.empty?'opacity:.55':''}"><span class="spool" style="${spoolBg(x.color)}"></span>
-    <span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(x.name)}</span><span class="s">${esc(x.mat)}${x.brand?' · '+esc(x.brand):''} · ${eur.format(ppkOf(x))}/kg</span>
-    ${x.empty?'<span class="s">leer</span>':`<div class="meter ${low?'low':''}"><i style="width:${pct}%"></i></div>`}</span>
-    <span class="r"><b style="${low?'color:var(--red)':''}">${x.empty?'–':num(Math.max(r,0))+' g'}</b><br><span class="s">von ${num(f(x.weight))} g</span></span></button>`}).join('')
-   :`<div class="card empty">${emptyArt}<p>Leg deine Rollen mit Preis und Gewicht an. Daraus berechnet die App den Preis pro Gramm und wie viel noch drauf ist.</p></div>`;
+  $('flist').innerHTML=fs.length?fs.map(x=>`<button class="item" data-id="${esc(x.id)}" style="${x.empty?'opacity:.55':''}"><span class="spool" style="${spoolBg(x.color)}"></span>
+    <span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(x.name)}</span><span class="s">${esc(x.mat)}${x.brand?' · '+esc(x.brand):''}${x.empty?' · aufgebraucht':''}</span></span>
+    <span class="r"><b>${eur.format(ppkOf(x))}</b><br><span class="s">pro kg</span></span></button>`).join('')
+   :`<div class="card empty">${emptyArt}<p>Leg deine Rollen mit Preis und Gewicht an. Daraus berechnet die App den Preis pro Gramm für jeden Druck.</p></div>`;
   $('flist').querySelectorAll('.item').forEach(b=>b.onclick=()=>openFil(b.dataset.id));
 }
 $('btn-addfil').onclick=()=>openFil();
 
-function renderSet(){for(const k of['kwh','watt','wear','low'])if(document.activeElement!==$('s-'+k))$('s-'+k).value=S.set[k];
-  $('s-kwh').placeholder=DEF.kwh;$('s-watt').placeholder=DEF.watt;$('s-wear').placeholder=DEF.wear;$('s-low').placeholder=DEF.low}
-for(const k of['kwh','watt','wear','low'])$('s-'+k).addEventListener('change',e=>{const v=e.target.value===''?DEF[k]:f(e.target.value);S.set[k]=v;save();renderSet();toast('Gespeichert')});
+function renderSet(){for(const k of['kwh','watt','wear'])if(document.activeElement!==$('s-'+k))$('s-'+k).value=S.set[k];
+  $('s-kwh').placeholder=DEF.kwh;$('s-watt').placeholder=DEF.watt;$('s-wear').placeholder=DEF.wear}
+for(const k of['kwh','watt','wear'])$('s-'+k).addEventListener('change',e=>{const v=e.target.value===''?DEF[k]:f(e.target.value);S.set[k]=v;save();renderSet();toast('Gespeichert')});
 $('btn-reset').onclick=()=>{const old={...S.set};S.set={...DEF};save();renderSet();toast('Auf Durchschnittswerte gesetzt',()=>{S.set=old;save();renderSet()})};
 
 function render(){if(view==='home')renderHome();if(view==='prints')renderPrints();if(view==='fils')renderFils();if(view==='set')renderSet()}
@@ -455,8 +447,8 @@ let filId=null,filFromPrint=false;
 function openFil(id,fromPrint){const x=id?fil(id):null;filId=id||null;filFromPrint=!!fromPrint;
   $('ff-title').textContent=x?'Filament bearbeiten':'Neues Filament';
   $('f-name').value=x?.name||'';$('f-color').value=x?.color||'#2b2b2b';$('f-mat').value=x?.mat||'PLA';$('f-brand').value=x?.brand||'';
-  $('f-price').value=x?.price??'';$('f-weight').value=x?.weight??'';$('f-tn').value=x?.tn??'';$('f-tb').value=x?.tb??'';$('f-used0').value=x?.used0||'';$('f-notes').value=x?.notes||'';
-  $('ff-more').classList.toggle('hidden',!x);$('ff-empty').textContent=x?.empty?'Rolle wieder aktiv':'Rolle ist leer';
+  $('f-price').value=x?.price??'';$('f-weight').value=x?.weight??'';$('f-tn').value=x?.tn??'';$('f-tb').value=x?.tb??'';$('f-notes').value=x?.notes||'';
+  $('ff-more').classList.toggle('hidden',!x);$('ff-empty').textContent=x?.empty?'Rolle wieder aktiv':'Rolle aufgebraucht';
   ppkHint();
   if(fromPrint){$(openSheet).classList.remove('open');openSheet=null}
   openSh('sh-fil')}
@@ -466,12 +458,12 @@ $('ff').addEventListener('input',()=>snap());
 function backToPrint(newId){if(!filFromPrint)return;filFromPrint=false;$('sh-print').classList.add('open');openSheet='sh-print';document.body.style.overflow='hidden';
   [...$('uses').querySelectorAll('.u-f')].forEach(s=>{const v=s.value;s.innerHTML=filOptions(v)});if(pendingUse&&newId){pendingUse.value=newId}pendingUse=null;calcForm()}
 $('ff').onsubmit=e=>{e.preventDefault();const name=$('f-name').value.trim();if(!name){$('f-name').focus();toast('Bitte gib dem Filament einen Namen');return}
-  const d={name,color:$('f-color').value,mat:$('f-mat').value,brand:$('f-brand').value.trim(),price:f($('f-price').value),weight:f($('f-weight').value)||1000,tn:$('f-tn').value,tb:$('f-tb').value,used0:f($('f-used0').value),notes:$('f-notes').value.trim()};
+  const d={name,color:$('f-color').value,mat:$('f-mat').value,brand:$('f-brand').value.trim(),price:f($('f-price').value),weight:f($('f-weight').value)||1000,tn:$('f-tn').value,tb:$('f-tb').value,notes:$('f-notes').value.trim()};
   let id=filId;if(filId){const x=fil(filId);Object.assign(x,d)}else{id=uid();S.fils.push({id,empty:false,...d})}
   save();toast(filId?'Filament aktualisiert':'Filament gespeichert');
   if(filFromPrint){$('sh-fil').classList.remove('open');openSheet=null;backToPrint(id)}else{closeSh()}
   filId=null;render()};
-$('ff-empty').onclick=()=>{const x=fil(filId);x.empty=!x.empty;save();closeSh();render();toast(x.empty?'Als leer markiert':'Wieder aktiv')};
+$('ff-empty').onclick=()=>{const x=fil(filId);x.empty=!x.empty;save();closeSh();render();toast(x.empty?'Als aufgebraucht markiert':'Wieder aktiv')};
 $('ff-del').onclick=()=>{const i=S.fils.findIndex(x=>x.id===filId);if(i<0)return;const[old]=S.fils.splice(i,1);save();closeSh();render();
   toast('Filament gelöscht (Drucke behalten ihre Kosten)',()=>{S.fils.splice(i,0,old);save();render()})};
 $('sh-fil').addEventListener('click',e=>{if((e.target===$('sh-fil')||e.target.closest('[data-close]'))&&filFromPrint){backToPrint(null)}});
@@ -486,9 +478,9 @@ $('btn-wipe').onclick=()=>$('wipe-confirm').classList.remove('hidden');
 $('wipe-no').onclick=()=>$('wipe-confirm').classList.add('hidden');
 $('wipe-yes').onclick=()=>{S={prints:[],fils:[],set:S.set};save();$('wipe-confirm').classList.add('hidden');toast('Alle Daten gelöscht');show('home')};
 function addSample(){const a=uid(),b=uid(),c=uid();const t=new Date();const ds=n=>{const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-  S.fils.push({id:a,name:'Beispiel: PLA Matt Schwarz',color:'#2b2b2b',mat:'PLA',brand:'',price:19.99,weight:1000,tn:'220',tb:'60',used0:0,notes:'',empty:false},
-    {id:b,name:'Beispiel: PETG Weiß',color:'#f4f4f0',mat:'PETG',brand:'',price:22.99,weight:1000,tn:'250',tb:'70',used0:300,notes:'Vor dem Druck trocknen',empty:false},
-    {id:c,name:'Beispiel: PLA Grün',color:'#2fb55d',mat:'PLA',brand:'',price:21.99,weight:1000,tn:'220',tb:'60',used0:780,notes:'',empty:false});
+  S.fils.push({id:a,name:'Beispiel: PLA Matt Schwarz',color:'#2b2b2b',mat:'PLA',brand:'',price:19.99,weight:1000,tn:'220',tb:'60',notes:'',empty:false},
+    {id:b,name:'Beispiel: PETG Weiß',color:'#f4f4f0',mat:'PETG',brand:'',price:22.99,weight:1000,tn:'250',tb:'70',notes:'Vor dem Druck trocknen',empty:false},
+    {id:c,name:'Beispiel: PLA Grün',color:'#2fb55d',mat:'PLA',brand:'',price:21.99,weight:1000,tn:'220',tb:'60',notes:'',empty:false});
   const u=(x,g)=>{const y=fil(x);return{fid:x,g,ppk:ppkOf(y),name:y.name,color:y.color}};
   S.prints.push(
     {id:uid(),ts:Date.now(),name:'Beispiel: Kabelhalter (4 Stück)',date:ds(2),printer:'',uses:[u(a,18.4)],hours:0.9,res:'ok',noz:'0.4',layer:'0.2',infill:'15',tn:'220',tb:'60',walls:'2',sup:'Keine',plate:'Texturiert PEI',profile:'Standard',notes:'Passt perfekt an die Tischkante.',good:true},
