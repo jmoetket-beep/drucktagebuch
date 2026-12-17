@@ -29,14 +29,15 @@
 .seg.th{margin-top:4px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+#scroller{flex:1;overflow-y:auto;overflow-x:clip;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 14px) 18px 10px;display:flex;align-items:center;gap:12px}
+header{flex:none;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 14px) 18px 10px;display:flex;align-items:center;gap:12px}
 header h1{font-size:26px;line-height:1.1;margin:0;font-weight:700;flex:1}
-main{max-width:640px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:0 auto;padding:0 16px 32px}
 .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
 .muted{color:var(--mute)}.small{font-size:13px}
 h2{font-size:17px;margin:22px 4px 10px;font-weight:600}
@@ -72,7 +73,7 @@ h2{font-size:17px;margin:22px 4px 10px;font-weight:600}
 .chips button{flex:none;border:0;background:var(--card);border-radius:20px;padding:8px 14px;font-size:14px;font-weight:500;min-height:38px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .search{width:100%;border:0;background:var(--card);border-radius:14px;padding:12px 14px;font-size:16px;margin-bottom:10px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav{flex:none;position:relative;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--mute);padding:6px 0;min-height:50px}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=page]{color:var(--acc)}
@@ -132,7 +133,7 @@ legend{font-size:13px;color:var(--mute);margin:0 0 6px 4px;padding:0}
 <body>
 <header><h1 id="title">Übersicht</h1><button class="iconbtn" id="btn-set" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 
-<main>
+<div id="scroller"><main>
   <div id="v-home"></div>
   <div id="v-prints" class="hidden">
     <input class="search" id="q" type="search" placeholder="Drucke durchsuchen" aria-label="Drucke durchsuchen">
@@ -179,7 +180,7 @@ legend{font-size:13px;color:var(--mute);margin:0 0 6px 4px;padding:0}
     </div>
     <p class="small muted" style="text-align:center;margin-top:20px">Drucktagebuch · funktioniert auch offline</p>
   </div>
-</main>
+</main></div>
 
 <nav aria-label="Bereiche">
   <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Übersicht</button>
@@ -314,7 +315,7 @@ const TITLES={home:'Übersicht',prints:'Drucke',fils:'Filamente',set:'Einstellun
 let view='home';
 function show(v){view=v;for(const k in TITLES)$('v-'+k).classList.toggle('hidden',k!==v);$('title').textContent=TITLES[v];
   document.querySelectorAll('nav [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  render();scrollTo(0,0)}
+  render();$('scroller').scrollTop=0}
 document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
 $('btn-set').onclick=()=>show('set');
 

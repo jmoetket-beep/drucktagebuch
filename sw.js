@@ -1,5 +1,5 @@
 // Offline-Cache: lädt zuerst aus dem Netz, sonst aus dem Cache
-const CACHE = 'drucktagebuch-v3';
+const CACHE = 'drucktagebuch-v4';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
